@@ -79,6 +79,7 @@ final class MainWindow: NSObject, NSWindowDelegate {
             self.window = window
         }
         setTitle(state.page.title)
+        AppPresence.willShowWindow()
         NSApp.activate(ignoringOtherApps: true)
         window?.makeKeyAndOrderFront(nil)
         if state.page == .frontmost { ShortcutStore.shared.readFrontmostMenus() }

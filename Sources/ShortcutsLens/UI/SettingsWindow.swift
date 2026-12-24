@@ -56,6 +56,7 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
             self.window = window
         }
         window?.title = "ShortcutsLens Settings"
+        AppPresence.willShowWindow()
         NSApp.activate(ignoringOtherApps: true)
         window?.makeKeyAndOrderFront(nil)
         // After an update whose notes weren't seen yet.
@@ -146,6 +147,11 @@ struct GeneralSettings: View {
             }
             Section("Where ShortcutsLens appears") {
                 Toggle("Show in Dock", isOn: $presence.showInDock)
+                if !presence.showInDock {
+                    Text(AppPresence.dockNote)
+                        .font(.caption).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 Toggle("Show in menu bar", isOn: $presence.showInMenuBar)
                 Toggle("Put in ToolHUD’s menu while ToolHUD is running", isOn: $hub.foldIntoToolHUD)
                     .help("ToolHUD shows ShortcutsLens’s menu as a submenu of its own, and ShortcutsLens’s icon leaves the menu bar until ToolHUD quits.")

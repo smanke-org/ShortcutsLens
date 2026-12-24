@@ -31,6 +31,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
     private var pendingURLs: [URL]? = []
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        AppPresence.followWindows()
         NSApp.mainMenu = makeMainMenu()
 
         #if DEBUG
